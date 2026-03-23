@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STATION 03 - PROJET REGISTRE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="screen-glare"></div>
+    
+    <div class="background-watermark"></div>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo-area">
+                <h2>STATION D'ARCHIVAGE 03</h2>
+                <span class="status-indicator">Connexion Sécurisée</span>
+            </div>
+            <nav id="main-nav">
+                <button class="nav-btn active" data-target="accueil">Accueil</button>
+                <button class="nav-btn" data-target="archives">Base de Données</button>
+                <button class="nav-btn" data-target="terminal">Terminal d'Accès</button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Système v3.1.4<br>Dernière synchro: 14/08/1989</p>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <section id="accueil" class="view-section active">
+                <header class="section-header">
+                    <h2>RÉSUMÉ SYSTÈME - STATION 03</h2>
+                </header>
+                <div class="intro-text">
+                    <p>Bienvenue sur le terminal de consultation de la Station 03.</p>
+                    <p>Ce nœud centralise les rapports secondaires et les anomalies mineures collectées par nos agents de terrain. Vous consultez actuellement l'archive consolidée de l'Étape 2 du Projet Registre. De nombreux dossiers ont déjà été classés ou transférés vers l'archivage profond.</p>
+                    <p>Rappel : Toute reproduction des motifs récurrents ou des documents administratifs est strictement interdite par le protocole de confidentialité.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-value">1,402</span>
+                        <span class="stat-label">Entrées Totales</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">84</span>
+                        <span class="stat-label">Motifs Récurrents</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">Actif</span>
+                        <span class="stat-label">Statut Collecte</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="archives" class="view-section">
+                <header class="section-header">
+                    <h2>REGISTRE DES ANOMALIES MINEURES</h2>
+                    <div class="filter-bar">
+                        <input type="text" id="search-input" placeholder="Rechercher un code, un mot-clé...">
+                    </div>
+                </header>
+                <div class="archive-container">
+                    <div class="archive-list" id="archive-list">
+                        </div>
+                </div>
+            </section>
+
+            <div id="archive-modal" class="modal-overlay hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modal-title">CODE</h3>
+                        <button id="close-modal" class="close-btn">[X] FERMER</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="modal-meta" id="modal-meta"></div>
+                        <h4 id="modal-subtitle"></h4>
+                        <p id="modal-desc"></p>
+                        <div class="modal-photo" id="modal-photo"></div>
+                        <p style="font-size: 10px; color: var(--text-dim); text-align: center; margin-top: 10px;">[Cliquez sur l'image pour agrandir]</p>
+                    </div>
+                </div>
+            </div>
+
+            <section id="terminal" class="view-section">
+                <header class="section-header">
+                    <h2>INVITE DE COMMANDE LOCALE</h2>
+                </header>
+                <div class="terminal-window" id="terminal-window">
+                    <p>Station 03 - Interface d'interrogation en ligne de commande.</p>
+                    <p>Tapez 'help' pour la liste des commandes disponibles.</p>
+                    <div id="terminal-output"></div>
+                    <div class="terminal-input-line">
+                        <span class="prompt">></span>
+                        <input type="text" id="cmd-input" autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="image-lightbox" class="lightbox-overlay hidden">
+        <img id="lightbox-img" src="" alt="Agrandissement de la preuve">
+        <button class="close-lightbox-btn">[X] FERMER L'IMAGE</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Logique de zoom d'image
+        const lightbox = document.getElementById('image-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeLightboxBtn = document.querySelector('.close-lightbox-btn');
+
+        document.getElementById('archive-modal').addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'clickable-modal-img') {
+                const item = dbArchives.find(arch => arch.image === e.target.getAttribute('src'));
+                if (item) {
+                    lightboxImg.src = item.image;
+                    lightbox.classList.remove('hidden');
+                }
+            }
+        });
+
+        lightbox.addEventListener('click', () => lightbox.classList.add('hidden'));
+        closeLightboxBtn.addEventListener('click', () => lightbox.classList.add('hidden'));
+    </script>
+</body>
+</html>
