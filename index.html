@@ -8,24 +8,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div class="boot-overlay" id="boot-overlay">
+        <div class="boot-box">
+            <div class="boot-title">STATION D'ARCHIVAGE 03</div>
+            <div class="boot-lines" id="boot-lines"></div>
+        </div>
+    </div>
+
     <div class="scanlines"></div>
     <div class="screen-glare"></div>
-    
+    <div class="screen-flicker"></div>
     <div class="background-watermark"></div>
 
     <div class="layout">
         <aside class="sidebar">
             <div class="logo-area">
                 <h2>STATION D'ARCHIVAGE 03</h2>
-                <span class="status-indicator">Connexion Sécurisée</span>
+                <span class="status-indicator">Connexion sécurisée</span>
+                <div class="substatus">Canal de consultation secondaire</div>
             </div>
+
             <nav id="main-nav">
                 <button class="nav-btn active" data-target="accueil">Accueil</button>
-                <button class="nav-btn" data-target="archives">Base de Données</button>
-                <button class="nav-btn" data-target="terminal">Terminal d'Accès</button>
+                <button class="nav-btn" data-target="archives">Base de données</button>
+                <button class="nav-btn" data-target="terminal">Terminal d'accès</button>
             </nav>
+
             <div class="sidebar-footer">
-                <p>Système v3.1.4<br>Dernière synchro: 14/08/1989</p>
+                <p>Système v3.1.4<br>Dernière synchro : 14/08/1989</p>
+                <p class="footer-warning">Canal dégradé // archivage partiel</p>
             </div>
         </aside>
 
@@ -34,24 +45,31 @@
                 <header class="section-header">
                     <h2>RÉSUMÉ SYSTÈME - STATION 03</h2>
                 </header>
+
                 <div class="intro-text">
                     <p>Bienvenue sur le terminal de consultation de la Station 03.</p>
-                    <p>Ce nœud centralise les rapports secondaires et les anomalies mineures collectées par nos agents de terrain. Vous consultez actuellement l'archive consolidée de l'Étape 2 du Projet Registre. De nombreux dossiers ont déjà été classés ou transférés vers l'archivage profond.</p>
-                    <p>Rappel : Toute reproduction des motifs récurrents ou des documents administratifs est strictement interdite par le protocole de confidentialité.</p>
+                    <p>Ce nœud centralise les rapports secondaires, anomalies mineures et copies partielles liées à l'Étape 2 du Projet Registre. Une partie des dossiers sensibles a déjà été déplacée vers des unités internes non exposées à cette interface.</p>
+                    <p>Rappel : toute reproduction, exportation ou duplication des documents d'origine est strictement interdite par le protocole de confidentialité.</p>
                 </div>
+
                 <div class="stats-grid">
                     <div class="stat-box">
                         <span class="stat-value">1,402</span>
-                        <span class="stat-label">Entrées Totales</span>
+                        <span class="stat-label">Entrées totales</span>
                     </div>
                     <div class="stat-box">
                         <span class="stat-value">84</span>
-                        <span class="stat-label">Motifs Récurrents</span>
+                        <span class="stat-label">Motifs récurrents</span>
                     </div>
                     <div class="stat-box">
                         <span class="stat-value">Actif</span>
-                        <span class="stat-label">Statut Collecte</span>
+                        <span class="stat-label">Statut collecte</span>
                     </div>
+                </div>
+
+                <div class="notice-box glitch-soft">
+                    <div class="notice-title">NOTE SYSTÈME</div>
+                    <p>Plusieurs archives présentent des incohérences de routage. En cas de blocage terminal, consulter les notes d'archiviste présentes dans les dossiers altérés.</p>
                 </div>
             </section>
 
@@ -62,9 +80,9 @@
                         <input type="text" id="search-input" placeholder="Rechercher un code, un mot-clé...">
                     </div>
                 </header>
+
                 <div class="archive-container">
-                    <div class="archive-list" id="archive-list">
-                        </div>
+                    <div class="archive-list" id="archive-list"></div>
                 </div>
             </section>
 
@@ -79,7 +97,7 @@
                         <h4 id="modal-subtitle"></h4>
                         <p id="modal-desc"></p>
                         <div class="modal-photo" id="modal-photo"></div>
-                        <p style="font-size: 10px; color: var(--text-dim); text-align: center; margin-top: 10px;">[Cliquez sur l'image pour agrandir]</p>
+                        <p class="modal-help">[Cliquez sur l'image pour agrandir]</p>
                     </div>
                 </div>
             </div>
@@ -88,13 +106,19 @@
                 <header class="section-header">
                     <h2>INVITE DE COMMANDE LOCALE</h2>
                 </header>
+
                 <div class="terminal-window" id="terminal-window">
                     <p>Station 03 - Interface d'interrogation en ligne de commande.</p>
-                    <p>Tapez 'help' pour la liste des commandes disponibles.</p>
+                    <p>Tapez <span class="inline-code">help</span> pour la liste des commandes disponibles.</p>
+                    <div class="terminal-status-line">
+                        <span class="pulse-dot"></span>
+                        Canal local stable // supervision distante absente
+                    </div>
                     <div id="terminal-output"></div>
                     <div class="terminal-input-line">
-                        <span class="prompt">></span>
+                        <span class="prompt">&gt;</span>
                         <input type="text" id="cmd-input" autocomplete="off" spellcheck="false">
+                        <span class="terminal-caret"></span>
                     </div>
                 </div>
             </section>
@@ -108,7 +132,6 @@
 
     <script src="script.js"></script>
     <script>
-        // Logique de zoom d'image
         const lightbox = document.getElementById('image-lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         const closeLightboxBtn = document.querySelector('.close-lightbox-btn');

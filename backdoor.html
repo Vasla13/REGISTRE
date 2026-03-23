@@ -6,24 +6,18 @@
     <title>SYS_ERR // RECUPERATION DONNEES</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <style>
-        body { background: #050505; display: flex; justify-content: center; align-items: center; }
-        .crt-on { animation: crtTurnOn 0.8s ease-out forwards; }
-        @keyframes crtTurnOn {
-            0% { transform: scale(1, 0.001); opacity: 0; }
-            50% { transform: scale(1, 0.001); opacity: 1; }
-            100% { transform: scale(1, 1); opacity: 1; }
-        }
-    </style>
 </head>
-<body>
+<body class="backdoor-body">
     <div class="scanlines"></div>
     <div class="screen-glare"></div>
+    <div class="screen-flicker"></div>
 
     <div class="fullscreen-backdoor crt-on">
-        <div class="restricted-header">
+        <div class="restricted-header glitch-soft">
             <h2>SYS_ERR : CLIENT MESSAGERIE (RÉCUPÉRATION PARTIELLE)</h2>
+            <span class="restricted-header-tag">canal isolé // lecture seule</span>
         </div>
+
         <div class="restricted-content">
             <div class="mail-app-container">
                 <aside class="mail-folders corrupted-panel">
@@ -35,47 +29,49 @@
                         <li class="readable">/ GROUPE_TRAVAIL /</li>
                     </ul>
                 </aside>
-                
+
                 <main class="mail-list corrupted-panel">
                     <h3>INDEX MESSAGES</h3>
                     <div class="mail-item">Re: Mise à jour [EFFACÉ]</div>
                     <div class="mail-item">Fwd: Synthèse [CENSURÉ]</div>
                     <div class="mail-item burned">Rapport: Ffu[...]</div>
-                    <div class="mail-item sender readable">EXP: Opérateur 4</div>
+                    <div class="mail-item sender readable">EXP: [SOURCE MASQUÉE]</div>
                 </main>
 
                 <article class="mail-reader corrupted-panel">
-                    
                     <div class="mail-headers">
-                        <p><strong>De :</strong> Opérateur 4 [ÉVALUATION]</p>
-                        <p><strong>À :</strong> <span class="cipher-text">Qrdk Ehoqhww ; Rolyld Uhbqrogy ; Pdlvrq Eurrnv ; Hplob Fduwhu</span> <span class="cipher-hint">[OFFSET_03]</span></p>
+                        <p><strong>De :</strong> [SOURCE MASQUÉE]</p>
+                        <p><strong>À :</strong> <span class="cipher-text">Qrdk Ehqqhww ; Rolyld Uhbqrogv ; Pdglvrq Eurrnv ; Hplob Fduwhu</span> <span class="cipher-hint">[OFFSET_03]</span></p>
                         <p><strong>Date :</strong> 12/11/1989 <span class="faded-text">[HORODATAGE CORROMPU]</span></p>
-                        <p><strong>Objet :</strong> <span class="censored">Clôture Étape 2 - Transfert</span></p>
+                        <p><strong>Objet :</strong> <span class="censored">Clôture Étape 2 - Transfert interne</span></p>
                     </div>
 
                     <div class="mail-body">
                         <p class="faded-text">[MESSAGERIE INTERNE - ARCHIVE 03]</p>
                         <br>
                         <p>Point d'étape sur le traitement des données de la Station 03. La phase de test du Projet Registre est désormais terminée.</p>
-                        
+
                         <div class="cipher-container">
                             <span class="cipher-hint">[ERR_DECRYPT]</span>
                             <p class="cipher-text">Oh surmhw g'hydoxdwlrq phqh sdu qrwuh jurxsh EQL hvw frqfoxdqw.</p>
                         </div>
-                        
+
                         <div class="redacted-block"></div>
-                        
-                        <p>Les quatre destinataires de ce message ont démontré une capacité d'attention et de déduction largement supérieure à la moyenne de l'échantillon face aux fausses archives.</p>
-                        
+
+                        <p>Les données sources, les supports maîtres et l'infrastructure du projet sont désormais localisés en <span class="highlight-inline">C17–C18</span>.</p>
+                        <p>Les salles serveurs internes et les locaux du laboratoire de traitement restent rattachés au même secteur. Toute consultation ultérieure devra être effectuée sur site.</p>
+
                         <div class="attachments">
                             <div class="attachment-icon corrupted-element">[PIÈCE JOINTE : DOSSIERS_PROFILS.PDF - CORROMPU]</div>
                         </div>
-                        
+
                         <br>
-                        <p class="faded-text">Veuillez procéder à la phase suivante de l'intégration. Convoquez-les directement aux points d'extraction :</p>
-                        
-                        <div class="exploitable-container">
+
+                        <p class="faded-text">Procéder via accès physique uniquement.</p>
+
+                        <div class="exploitable-container glitch-soft">
                             <span class="exploitable-info">C17 - C18</span>
+                            <div class="exploitable-subinfo">SECTEUR LABO // STOCKAGE INTERNE</div>
                         </div>
                     </div>
                 </article>
