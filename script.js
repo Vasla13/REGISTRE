@@ -8,7 +8,7 @@ const dbArchives = [
     { code: "PR-85-003", date: "02/02/1985", status: "En cours", title: "Apparition de symboles sur infrastructure", desc: "Traces de craie industrielle apparaissant dans les sous-sols techniques. Les symboles ne correspondent à aucune norme électrique ou de plomberie. Un agent d'entretien a signalé se sentir 'observé' près du motif principal.", image: "img/symbole-craie.jpg" },
     { code: "PR-87-091", date: "19/08/1987", status: "Classé", title: "Écart de synchronisation horloges", desc: "Toutes les horloges mécaniques du bloc administratif B perdent exactement 3 minutes et 14 secondes tous les lundis. Les horloges à quartz ne sont pas affectées. Remplacements effectués.", image: "img/mecanisme-horloge.jpg" },
     { code: "PR-88-144", date: "24/10/1988", status: "Suspendu", title: "Localisation erratique véhicule", desc: "Le véhicule de fonction 33-A est retrouvé garé dans des impasses sans issue, moteur chaud, alors que les clés sont sous clef. Compteur kilométrique inchangé.", image: "img/registre-km.jpg" },
-    { code: "PR-89-022", date: "09/01/1989", status: "Actif", title: "Enregistrement audio : voix superposées", desc: "Lors du formatage de routine des bandes magnétiques, une conversation étouffée est audible en bruit de fond. La langue est inconnue.\n\n[Métadonnée système - Dernière modification de la fiche : 2024-11-12T03:14:00Z]", image: null }
+    { code: "PR-89-022", date: "09/01/1989", status: "Actif", title: "Enregistrement audio : voix superposées", desc: "Lors du formatage de routine des bandes magnétiques, une conversation étouffée est audible en bruit de fond. La langue est inconnue.\n\n[Métadonnée système - Dernière modification de la fiche : 2024-11-12T03:14:00Z]", image: "img/The Last of us Clicker sound.mp3" }
 ];
 
 const navBtns = document.querySelectorAll('.nav-btn');
@@ -86,10 +86,18 @@ function showDetail(item) {
     document.getElementById('modal-desc').innerHTML = item.desc.replace(/\n/g, '<br>');
 
     const photoContainer = document.getElementById('modal-photo');
+    const modalHelp = document.querySelector('.modal-help');
     if (item.image) {
-        photoContainer.innerHTML = `<img src="${item.image}" alt="Pièce jointe ${item.code}" id="clickable-modal-img">`;
+        if (item.image.toLowerCase().endsWith('.mp3')) {
+            photoContainer.innerHTML = '<audio controls autoplay loop style="width: 100%;"><source src="' + item.image + '" type="audio/mpeg"></audio>';
+            if (modalHelp) modalHelp.style.display = 'none';
+        } else {
+            photoContainer.innerHTML = `<img src="${item.image}" alt="Pièce jointe ${item.code}" id="clickable-modal-img">`;
+            if (modalHelp) modalHelp.style.display = 'block';
+        }
     } else {
         photoContainer.innerHTML = `[IMAGE NON DISPONIBLE OU CORROMPUE]`;
+        if (modalHelp) modalHelp.style.display = 'none';
     }
 
     modal.classList.remove('hidden');
@@ -145,7 +153,7 @@ if (cmdInput) {
         const cmd = rawCmd.toLowerCase();
         this.value = '';
 
-        appendTerminalLine(`&gt; ${rawCmd}`);
+        appendTerminalLine(`> ${rawCmd}`);
 
         if (cmd === 'help') {
             appendTerminalLine(`<span style="color:var(--text-dim)">Commandes : help, status, list, clear. Accès restreint : nécessite code de forçage.</span>`);
